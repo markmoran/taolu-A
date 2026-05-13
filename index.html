@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IWUF Taolu · Panel A Deduction Codes · 2024</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ── Reset & tokens ─────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg:        #0d0f0e;
+  --bg2:       #141714;
+  --bg3:       #1b1e1b;
+  --bg4:       #222522;
+  --border:    rgba(255,255,255,.08);
+  --border2:   rgba(255,255,255,.14);
+  --text:      #e8ebe6;
+  --text2:     #9ba89a;
+  --text3:     #5e6b5d;
+  --gold:      #c9a84c;
+  --gold-dim:  rgba(201,168,76,.15);
+  --red:       #e05252;
+  --red-dim:   rgba(224,82,82,.12);
+  --amber:     #e09840;
+  --amber-dim: rgba(224,152,64,.12);
+  --green:     #5ea85e;
+  --green-dim: rgba(94,168,94,.12);
+  --blue:      #5d9fd4;
+  --blue-dim:  rgba(93,159,212,.12);
+  --teal:      #4cb8a4;
+  --purple:    #9b7fd4;
+  --font-disp: 'Fraunces', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'DM Mono', monospace;
+  --r:         6px;
+  --r2:        10px;
+  --r3:        14px;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ── Layout ─────────────────────────────────────────────────────────── */
+.app {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  grid-template-rows: auto 1fr;
+  min-height: 100vh;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────── */
+header {
+  grid-column: 1 / -1;
+  padding: 20px 28px 18px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: var(--bg2);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-left { display: flex; align-items: center; gap: 14px; }
+.logo-mark {
+  width: 36px; height: 36px;
+  background: var(--gold);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 13px; font-weight: 500;
+  color: #0d0f0e;
+  letter-spacing: -.5px;
+  flex-shrink: 0;
+}
+.header-titles {}
+.app-name {
+  font-family: var(--font-disp);
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: -.3px;
+  color: var(--text);
+  line-height: 1.2;
+}
+.app-sub {
+  font-size: 11px;
+  color: var(--text3);
+  font-family: var(--font-mono);
+  letter-spacing: .03em;
+  margin-top: 1px;
+}
+.header-badge {
+  font-size: 10px;
+  font-family: var(--font-mono);
+  letter-spacing: .06em;
+  padding: 3px 8px;
+  border-radius: 20px;
+  background: var(--gold-dim);
+  color: var(--gold);
+  border: 1px solid rgba(201,168,76,.3);
+  white-space: nowrap;
+}
+
+/* ── Sidebar ─────────────────────────────────────────────────────────── */
+aside {
+  grid-row: 2;
+  border-right: 1px solid var(--border);
+  padding: 20px 0;
+  background: var(--bg2);
+  position: sticky;
+  top: 73px;
+  height: calc(100vh - 73px);
+  overflow-y: auto;
+}
+aside::-webkit-scrollbar { width: 4px; }
+aside::-webkit-scrollbar-track { background: transparent; }
+aside::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
+
+.sidebar-section { margin-bottom: 6px; }
+.sidebar-label {
+  font-size: 10px;
+  font-family: var(--font-mono);
+  letter-spacing: .1em;
+  color: var(--text3);
+  padding: 0 20px;
+  margin-bottom: 4px;
+  margin-top: 14px;
+  text-transform: uppercase;
+}
+.sidebar-label:first-child { margin-top: 0; }
+
+.event-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  color: var(--text2);
+  font-family: var(--font-body);
+  font-size: 13px;
+  transition: background .12s, color .12s;
+  border-left: 2px solid transparent;
+}
+.event-btn:hover { background: var(--bg3); color: var(--text); }
+.event-btn.active {
+  background: var(--bg3);
+  color: var(--text);
+  border-left-color: var(--gold);
+}
+.event-btn .ev-code {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  padding: 2px 6px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  letter-spacing: .04em;
+}
+.ev-cq  { background: rgba(93,159,212,.18); color: var(--blue); }
+.ev-nq  { background: rgba(224,82,82,.18);  color: var(--red); }
+.ev-tj  { background: rgba(94,168,94,.18);  color: var(--green); }
+
+.event-btn .ev-name { flex: 1; }
+.event-btn .ev-zh { font-size: 12px; color: var(--text3); margin-left: auto; }
+
+/* ── Main ─────────────────────────────────────────────────────────────── */
+main {
+  grid-row: 2;
+  padding: 0;
+  overflow-y: auto;
+  height: calc(100vh - 73px);
+}
+main::-webkit-scrollbar { width: 4px; }
+main::-webkit-scrollbar-track { background: transparent; }
+main::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
+
+/* ── Event header strip ─────────────────────────────────────────────── */
+.event-hero {
+  padding: 24px 28px 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg2);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.event-hero-top { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.event-hero-name {
+  font-family: var(--font-disp);
+  font-size: 22px;
+  font-weight: 300;
+  letter-spacing: -.4px;
+  color: var(--text);
+}
+.event-hero-code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  letter-spacing: .06em;
+}
+.event-note {
+  font-size: 12px;
+  color: var(--text2);
+  line-height: 1.55;
+  max-width: 680px;
+  border-left: 2px solid var(--border2);
+  padding-left: 10px;
+  margin-bottom: 14px;
+}
+
+/* search + filter row */
+.controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.search-wrap { position: relative; flex: 1; min-width: 180px; }
+.search-wrap svg {
+  position: absolute;
+  left: 10px; top: 50%; transform: translateY(-50%);
+  color: var(--text3); pointer-events: none;
+  width: 15px; height: 15px;
+}
+.search-wrap input {
+  width: 100%;
+  padding: 8px 10px 8px 32px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 13px;
+  outline: none;
+  transition: border-color .15s;
+}
+.search-wrap input:focus { border-color: var(--border2); }
+.search-wrap input::placeholder { color: var(--text3); }
+
+.filter-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.filter-pill {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  padding: 5px 10px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: none;
+  color: var(--text2);
+  cursor: pointer;
+  transition: all .12s;
+  letter-spacing: .04em;
+}
+.filter-pill:hover { border-color: var(--border2); color: var(--text); }
+.filter-pill.active { background: var(--bg4); border-color: var(--border2); color: var(--text); }
+
+/* ── Legend ──────────────────────────────────────────────────────────── */
+.legend {
+  display: flex; gap: 16px; flex-wrap: wrap;
+  padding: 10px 28px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+.leg-item { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text3); }
+.leg-dot { width: 7px; height: 7px; border-radius: 50%; }
+
+/* ── Category blocks ─────────────────────────────────────────────────── */
+.categories { padding: 16px 28px 40px; }
+
+.cat-block { margin-bottom: 12px; }
+.cat-hdr {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--bg3);
+  border-radius: var(--r2);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  user-select: none;
+  transition: background .12s;
+}
+.cat-hdr:hover { background: var(--bg4); }
+.cat-accent { width: 3px; height: 22px; border-radius: 2px; flex-shrink: 0; }
+.cat-title { font-size: 13px; font-weight: 500; color: var(--text); flex: 1; }
+.cat-title-zh { font-size: 11px; color: var(--text3); font-family: var(--font-mono); }
+.cat-count {
+  font-size: 10px;
+  font-family: var(--font-mono);
+  color: var(--text3);
+  background: var(--bg4);
+  padding: 2px 7px;
+  border-radius: 10px;
+}
+.cat-arrow {
+  color: var(--text3);
+  transition: transform .2s;
+  width: 14px; height: 14px;
+  flex-shrink: 0;
+}
+.cat-arrow.open { transform: rotate(180deg); }
+
+.rules-table {
+  display: none;
+  margin-top: 3px;
+  border: 1px solid var(--border);
+  border-radius: var(--r2);
+  overflow: hidden;
+}
+.rules-table.open { display: block; }
+
+/* table header */
+.rt-head {
+  display: grid;
+  grid-template-columns: 54px 90px 1fr 1fr 70px;
+  gap: 0;
+  background: var(--bg3);
+  border-bottom: 1px solid var(--border);
+}
+.rt-th {
+  font-size: 9px;
+  font-family: var(--font-mono);
+  letter-spacing: .1em;
+  color: var(--text3);
+  padding: 7px 12px;
+  text-transform: uppercase;
+  border-right: 1px solid var(--border);
+}
+.rt-th:last-child { border-right: none; }
+
+/* table rows */
+.rule-row {
+  display: grid;
+  grid-template-columns: 54px 90px 1fr 1fr 70px;
+  border-bottom: 1px solid var(--border);
+  transition: background .1s;
+  cursor: default;
+}
+.rule-row:last-child { border-bottom: none; }
+.rule-row:hover { background: var(--bg3); }
+.rule-row.hidden { display: none; }
+
+.rt-cell {
+  padding: 10px 12px;
+  border-right: 1px solid var(--border);
+  display: flex;
+  align-items: flex-start;
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.5;
+}
+.rt-cell:last-child { border-right: none; }
+
+/* code cell */
+.cell-code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  justify-content: center;
+  align-items: center;
+}
+.code-chip {
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: var(--bg4);
+  border: 1px solid var(--border2);
+  color: var(--text2);
+  font-size: 11px;
+  letter-spacing: .03em;
+}
+
+/* name cells */
+.cell-en { flex-direction: column; gap: 2px; }
+.cell-en .en-name { font-size: 13px; color: var(--text); font-weight: 400; }
+.cell-en .en-err { font-size: 11px; color: var(--text3); line-height: 1.4; margin-top: 2px; }
+.cell-zh { flex-direction: column; gap: 1px; }
+.cell-zh .zh-char { font-size: 14px; color: var(--text); letter-spacing: .05em; }
+.cell-zh .zh-py { font-size: 11px; color: var(--text3); font-style: italic; }
+
+/* deduction cell */
+.cell-d { justify-content: center; align-items: center; }
+.d-pill {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  padding: 3px 9px;
+  border-radius: 20px;
+  letter-spacing: .02em;
+}
+.d-minor  { background: var(--green-dim); color: var(--green); border: 1px solid rgba(94,168,94,.3); }
+.d-mod    { background: var(--amber-dim); color: var(--amber); border: 1px solid rgba(224,152,64,.3); }
+.d-major  { background: var(--red-dim);   color: var(--red);   border: 1px solid rgba(224,82,82,.3); }
+.d-choreo { background: var(--blue-dim);  color: var(--blue);  border: 1px solid rgba(93,159,212,.3); }
+
+/* no-results */
+.no-results {
+  padding: 40px;
+  text-align: center;
+  color: var(--text3);
+  font-size: 13px;
+  display: none;
+}
+
+/* ── Scoring tab ─────────────────────────────────────────────────────── */
+.scoring-panel { padding: 24px 28px 40px; display: none; }
+.scoring-panel.active { display: block; }
+
+.score-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.score-card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--r2);
+  padding: 14px 16px;
+}
+.sc-label { font-size: 10px; font-family: var(--font-mono); letter-spacing: .08em; color: var(--text3); margin-bottom: 6px; text-transform: uppercase; }
+.sc-val { font-family: var(--font-disp); font-size: 28px; font-weight: 300; color: var(--text); line-height: 1; }
+.sc-sub { font-size: 11px; color: var(--text3); margin-top: 4px; }
+
+.score-note {
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.7;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--r2);
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+
+/* ── Tab strip inside main ───────────────────────────────────────────── */
+.main-tabs {
+  display: flex;
+  gap: 0;
+  padding: 0 28px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+.main-tab {
+  font-size: 12px;
+  font-family: var(--font-mono);
+  letter-spacing: .04em;
+  padding: 10px 16px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--text3);
+  cursor: pointer;
+  transition: color .12s, border-color .12s;
+  margin-bottom: -1px;
+}
+.main-tab:hover { color: var(--text); }
+.main-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+/* ── Score calculator ─────────────────────────────────────────────────── */
+.calc-panel { padding: 24px 28px 40px; display: none; }
+.calc-panel.active { display: block; }
+.calc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.calc-card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--r2);
+  padding: 11px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.calc-info { flex: 1; min-width: 0; }
+.calc-code {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: var(--bg4);
+  border: 1px solid var(--border2);
+  color: var(--text3);
+  margin-right: 6px;
+}
+.calc-label { font-size: 12px; color: var(--text); }
+.calc-ctrl { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.calc-btn {
+  width: 24px; height: 24px;
+  background: var(--bg4);
+  border: 1px solid var(--border2);
+  border-radius: 4px;
+  color: var(--text);
+  cursor: pointer;
+  font-size: 15px;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .1s;
+  line-height: 1;
+}
+.calc-btn:hover { background: var(--bg); }
+.calc-n { font-family: var(--font-mono); font-size: 13px; min-width: 18px; text-align: center; color: var(--text); }
+
+.calc-total {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--r2);
+  padding: 16px 20px;
+  max-width: 400px;
+}
+.calc-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--text2); margin-bottom: 6px; }
+.calc-final { display: flex; justify-content: space-between; font-size: 15px; font-weight: 500; color: var(--text); border-top: 1px solid var(--border); padding-top: 10px; margin-top: 6px; }
+.calc-score { font-family: var(--font-disp); font-size: 32px; font-weight: 300; }
+.cs-good { color: var(--green); }
+.cs-ok   { color: var(--amber); }
+.cs-bad  { color: var(--red); }
+.calc-reset {
+  font-size: 11px; font-family: var(--font-mono);
+  background: none; border: 1px solid var(--border);
+  color: var(--text3); border-radius: 4px;
+  padding: 5px 10px; cursor: pointer; margin-top: 10px;
+  transition: color .12s, border-color .12s;
+}
+.calc-reset:hover { color: var(--text); border-color: var(--border2); }
+
+/* ── Responsive ───────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .app { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr; }
+  aside {
+    grid-row: 2; grid-column: 1;
+    position: static;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    padding: 12px 0;
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 0;
+  }
+  .sidebar-section { display: contents; }
+  .sidebar-label { display: none; }
+  .event-btn { padding: 8px 14px; white-space: nowrap; border-left: none; border-bottom: 2px solid transparent; }
+  .event-btn.active { border-left: none; border-bottom-color: var(--gold); background: var(--bg3); }
+  .event-btn .ev-zh { display: none; }
+  main { grid-row: 3; height: auto; }
+  .rt-head, .rule-row { grid-template-columns: 44px 1fr 60px; }
+  .rt-th:nth-child(3), .rt-cell:nth-child(3),
+  .rt-th:nth-child(4), .rt-cell:nth-child(4) { display: none; }
+  .categories { padding: 12px 16px 32px; }
+  .event-hero { padding: 16px; }
+  .main-tabs { padding: 0 16px; }
+  .scoring-panel, .calc-panel { padding: 16px; }
+  .legend { padding: 8px 16px; }
+}
+
+/* ── Animations ─────────────────────────────────────────────────────── */
+.rules-table { animation: none; }
+.rules-table.open { animation: fadeSlide .16s ease; }
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Scrollbar ───────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ── Header ─────────────────────────────────────────────────────────── -->
+<header>
+  <div class="header-left">
+    <div class="logo-mark">A</div>
+    <div class="header-titles">
+      <div class="app-name">IWUF Taolu · Panel A</div>
+      <div class="app-sub">Deduction Codes Reference · 2024 Rules</div>
+    </div>
+  </div>
+  <div class="header-badge">Effective Jan 1, 2025</div>
+</header>
+
+<!-- ── Sidebar ─────────────────────────────────────────────────────────── -->
+<aside id="sidebar"></aside>
+
+<!-- ── Main ─────────────────────────────────────────────────────────────── -->
+<main id="main">
+  <!-- event hero (sticky) -->
+  <div class="event-hero" id="eventHero">
+    <div class="event-hero-top">
+      <span class="event-hero-name" id="heroName"></span>
+      <span class="event-hero-code" id="heroCode"></span>
+    </div>
+    <div class="event-note" id="heroNote"></div>
+    <div class="controls">
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="search" id="searchInput" placeholder="Search technique, code, or Chinese…">
+      </div>
+      <div class="filter-row">
+        <button class="filter-pill active" data-filter="">All</button>
+        <button class="filter-pill" data-filter="0.05">−0.05</button>
+        <button class="filter-pill" data-filter="0.1">−0.1</button>
+        <button class="filter-pill" data-filter="0.2">−0.2</button>
+        <button class="filter-pill" data-filter="0.3">−0.3</button>
+        <button class="filter-pill" data-filter="0.5">−0.5</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- tab strip -->
+  <div class="main-tabs">
+    <button class="main-tab active" onclick="switchMainTab('codes', this)">Deduction Codes</button>
+    <button class="main-tab" onclick="switchMainTab('calc', this)">Score Calculator</button>
+    <button class="main-tab" onclick="switchMainTab('scoring', this)">Scoring Overview</button>
+  </div>
+
+  <!-- legend -->
+  <div class="legend">
+    <div class="leg-item"><div class="leg-dot" style="background:var(--green)"></div>Minor −0.05 / −0.1</div>
+    <div class="leg-item"><div class="leg-dot" style="background:var(--amber)"></div>Moderate −0.2</div>
+    <div class="leg-item"><div class="leg-dot" style="background:var(--red)"></div>Major −0.3+</div>
+    <div class="leg-item"><div class="leg-dot" style="background:var(--blue)"></div>Head judge</div>
+  </div>
+
+  <!-- codes panel -->
+  <div id="codesPanel" class="categories"></div>
+  <div class="no-results" id="noResults">No matching deduction codes found.</div>
+
+  <!-- calculator panel -->
+  <div class="calc-panel" id="calcPanel">
+    <div class="calc-grid" id="calcGrid"></div>
+    <div class="calc-total">
+      <div class="calc-row"><span>Base score (Group A)</span><span>5.00</span></div>
+      <div class="calc-row"><span>Total deductions</span><span id="totalDeduct">−0.00</span></div>
+      <div class="calc-final">
+        <span>Quality of movements score</span>
+        <span class="calc-score cs-good" id="finalScore">5.00</span>
+      </div>
+    </div>
+    <button class="calc-reset" onclick="resetCalc()">↺ Reset all counters</button>
+  </div>
+
+  <!-- scoring panel -->
+  <div class="scoring-panel" id="scoringPanel">
+    <div class="score-cards">
+      <div class="score-card">
+        <div class="sc-label">Group A</div>
+        <div class="sc-val">5.00</div>
+        <div class="sc-sub">Quality of movements</div>
+      </div>
+      <div class="score-card">
+        <div class="sc-label">Group B</div>
+        <div class="sc-val">3.00</div>
+        <div class="sc-sub">Overall performance</div>
+      </div>
+      <div class="score-card">
+        <div class="sc-label">Group C</div>
+        <div class="sc-val">2.00</div>
+        <div class="sc-sub">Degree of difficulty</div>
+      </div>
+      <div class="score-card">
+        <div class="sc-label">Starting total</div>
+        <div class="sc-val">10.00</div>
+        <div class="sc-sub">+ innovation bonus</div>
+      </div>
+    </div>
+    <div class="score-note">
+      <strong>How Group A scores are determined:</strong> Three judges score independently. The highest and lowest individual deduction totals are discarded; the remaining score is used. Deductions accumulate per occurrence. The minimum quality of movements score is 0.00. Any technique error not listed in the tables defaults to −0.10 per occurrence.
+    </div>
+    <div class="score-note">
+      <strong>Head judge deductions</strong> (codes 78–86) are applied separately from Group A — they cover boundary violations, time limit infractions, and choreography errors, and are not subject to the trimming process.
+    </div>
+    <div class="score-note" id="eventScoringNote"></div>
+  </div>
+</main>
+
+</div><!-- .app -->
+
+<script>
+// ═══════════════════════════════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════════════════════════════
+
+const SHARED_OTHER = [
+  {code:"70A", zh:"躯干晃动",       py:"Qūgàn Huàngdòng",          en:"Torso sways",                         err:"Obvious swaying of trunk during a static technique",                                              d:0.05},
+  {code:"70B", zh:"脚移动或跳动",   py:"Jiǎo Yídòng / Tiàodòng",   en:"Foot shuffles or skips",               err:"Support foot moves or hops during a static position",                                             d:0.1},
+  {code:"71",  zh:"附加支撑",       py:"Fùjiā Zhīchēng",            en:"Additional support",                   err:"One hand makes contact with ground for balance support",                                          d:0.2},
+  {code:"72",  zh:"倒地",           py:"Dǎo Dì",                    en:"Fall to the ground",                   err:"Athlete falls — both knees, seated, or lying on the ground",                                      d:0.3},
+  {code:"76",  zh:"服饰/鞋脱落",   py:"Fúshì / Xié Tuōluò",        en:"Apparel / shoe dropped or torn",       err:"Garment, headwear, or shoes dropped; costume torn or button opened",                              d:0.1},
+  {code:"77",  zh:"平衡未达要求",   py:"Pínghéng Wèi Dá Yāoqiú",   en:"Balance under 2 sec or not rhythmic", err:"Balance technique not held ≥2 sec, or not completed rhythmically per event requirements",           d:0.1},
+  {code:"78",  zh:"出界",           py:"Chū Jiè",                   en:"Out of bounds",                        err:"Stepping on or outside the boundary line of the competition area",                                 d:0.1},
+  {code:"79",  zh:"遗忘动作",       py:"Yíwàng Dòngzuò",            en:"Forgotten movement",                   err:"Athlete clearly forgets or omits a movement during the routine",                                  d:0.1},
+];
+
+const SHARED_WEAPON_ERRORS = [
+  {code:"73",  zh:"器械触地/脱把/碰身/变形", py:"Qìxiè Chù Dì / Tuō Bǎ / Pèng Shēn / Biàn Xíng", en:"Weapon: touches floor / grip lost / strikes body / deforms", err:"Each occurrence is a separate −0.1 deduction", d:0.1},
+  {code:"74",  zh:"器械折断",               py:"Qìxiè Zhéduàn",                                   en:"Weapon broken",                                              err:"Weapon breaks during performance",              d:0.2},
+  {code:"75",  zh:"器械掉地",               py:"Qìxiè Diào Dì",                                   en:"Weapon dropped to the floor",                                err:"Complete loss of weapon; weapon falls to ground",d:0.3},
+];
+
+const CHOREO = [
+  {code:"80",  zh:"缺少/改变规定动作",     py:"Quēshǎo / Gǎibiàn Guīdìng Dòngzuò",  en:"Missing / altered compulsory technique",          err:"Each missing or altered compulsory technique in an optional routine",                                d:0.2},
+  {code:"81",  zh:"规定套路增减步骤",       py:"Guīdìng Tàolù Zēngjiǎn Bùzhòu",       en:"Missing or extra step (compulsory routine)",      err:"Each missing or additional step in a compulsory routine",                                            d:0.1},
+  {code:"83",  zh:"静止超时/非攻防动作",   py:"Jìngzhǐ Chāoshí",                      en:"Static pause over 2 sec / non-combat before nandu",err:"Static pose (excl. balance) held 2+ sec; or non-offensive action disrupts rhythm before nandu",     d:0.1},
+  {code:"84",  zh:"方向偏差超90°",          py:"Fāngxiàng Piānchā Chāo 90°",          en:"Direction deviation over 90° (compulsory routine)",err:"Changquan & Nanquan incl. weapons — movements in averted direction exceeding 90°",                   d:0.1},
+  {code:"86",  zh:"配乐含歌词/未配乐",     py:"Pèiyuè Hán Gēcí / Wèi Pèiyuè",        en:"Music with lyrics / no music",                    err:"Events requiring music: music absent or contains vocals/lyrics — deducted each occurrence",           d:0.5},
+];
+
+// CQ stances shared by CQ-group weapons
+const CQ_STANCES = [
+  {code:"50",zh:"弓步",py:"Gōng Bù",en:"Bow stance",err:"Front thigh not parallel to ground; rear leg sole off floor; rear foot not hooked inward",d:0.1},
+  {code:"51",zh:"马步",py:"Mǎ Bù",en:"Horse stance",err:"Thighs not horizontal; feet narrower than shoulder width; knees buckling inward; heels raised; toes pointing outward 45°+",d:0.1},
+  {code:"52",zh:"虚步",py:"Xū Bù",en:"Empty stance",err:"Squatting thigh not parallel to ground; supporting heel raised off floor",d:0.1},
+  {code:"53",zh:"仆步",py:"Pū Bù",en:"Crouching stance",err:"Thigh of squatting leg not in contact with calf; extended leg not straight; foot not turned inward with sole flat",d:0.1},
+  {code:"54",zh:"歇步",py:"Xiē Bù",en:"Cross-legged crouching stance",err:"Two legs not crossed and together; buttocks not in contact with calf of sitting leg",d:0.1},
+  {code:"58",zh:"坐盘",py:"Zuò Pán",en:"Cross-legged sitting",err:"Either buttock or foot not fully in contact with the floor",d:0.1},
+];
+
+const CQ_LEGS = [
+  {code:"21",zh:"后扫腿",py:"Hòu Sǎo Tuǐ",en:"Back sweep",err:"Sole of sweeping foot leaves ground during sweep; sweeping leg bent 45°+",d:0.1},
+  {code:"22",zh:"跌竖叉",py:"Diē Shù Chā",en:"Front split",err:"Front foot sole turns inward and touches ground; front and rear legs not forming two parallel straight lines",d:0.1},
+  {code:"23",zh:"弹腿/蹬腿/踹腿",py:"Tàn Tuǐ / Dēng Tuǐ / Chuài Tuǐ",en:"Snap / heel push / side kick",err:"Kicking leg does not transition from obviously bent (45°+) to completely straight",d:0.1},
+  {code:"24",zh:"正踢腿",py:"Zhèng Tī Tuǐ",en:"Front kick",err:"Knee/s bent at apex of kick; heel of supporting leg off the floor",d:0.1},
+  {code:"25",zh:"里合/摆莲/单拍脚",py:"Lǐ Hé / Bǎi Lián / Dān Pāi Jiǎo",en:"Inside crescent / lotus / single slap kick",err:"Toes of slapped foot below shoulder height; slap missed and/or inaudible",d:0.1},
+  {code:"26",zh:"提膝独立",py:"Tí Xī Dú Lì",en:"Single knee raised",err:"Raised knee below waist level; raised foot toes not pointed and hooking inward",d:0.1},
+];
+
+const CQ_JUMPS = [
+  {code:"30",zh:"腾空飞脚/旋风脚/腾空摆莲",py:"Téng Kōng Fēi Jiǎo / Xuàn Fēng Jiǎo / Téng Kōng Bǎi Lián",en:"Jump slap kicks (flying / tornado / lotus)",err:"Toes of slapped foot below shoulder level; slap missed and/or inaudible",d:0.1},
+  {code:"32",zh:"侧空翻",py:"Cè Kōng Fān",en:"Side aerial",err:"Leg/s bent 45°+ while in the air",d:0.1},
+  {code:"33",zh:"旋子",py:"Xuànzi",en:"Butterfly kick",err:"Leg/s obviously bent 45°+ while in the air",d:0.1},
+  {code:"34",zh:"腾空箭弹/腾空蹬腿",py:"Téng Kōng Jiàn Tàn / Téng Kōng Dēng Tuǐ",en:"Jumping snap kick / jumping heel push kick",err:"Kick leg does not transition from bent (45°+) to straight; kick leg below horizontal",d:0.1},
+];
+
+const EVENTS = [
+  // ── CQ group ──────────────────────────────────────────────────────
+  {
+    key:"CQ", zh:"长拳", py:"Chángquán", en:"Changquan", group:"cq",
+    note:"Codes sourced from 2025 IWUF Coaches Training Course (2024 rules). Swallow stance (Yàn Shì Pínghéng) has no technique deduction point — only a time requirement of ≥2 sec.",
+    scoring:"Duration ≥1 min 20 sec (seniors); ≥1 min 10 sec (juniors).",
+    cats:[
+      {name:"Hand Forms", zh:"手型 Shǒu Xíng", color:"#5d9fd4", rules:[
+        {code:"01",zh:"拳",py:"Quán",en:"Fist",err:"Face of fist uneven; thumb not pressed on second segment of middle finger",d:0.1},
+        {code:"02",zh:"掌",py:"Zhǎng",en:"Palm",err:"Four fingers not straight and held together; thumb not bent and held tightly in",d:0.1},
+        {code:"03",zh:"勾手",py:"Gōu Shǒu",en:"Hook hand",err:"Five fingers not pinched together; wrist not fully hooked",d:0.1},
+      ]},
+      {name:"Leg Techniques", zh:"腿法 Tuǐ Fǎ", color:"#5ea85e", rules: CQ_LEGS},
+      {name:"Stances", zh:"步型 Bù Xíng", color:"#c9a84c", rules: CQ_STANCES},
+      {name:"Jumping Techniques", zh:"跳跃 Tiào Yuè", color:"#e05252", rules: CQ_JUMPS},
+      {name:"Other Errors", zh:"其它错误 Qítā Cuòwù", color:"#6b7b6a", rules: SHARED_OTHER},
+      {name:"Choreography (Head Judge)", zh:"编排 Biānpái", color:"#5d9fd4", rules: CHOREO, headJudge:true},
+    ]
+  },
+  {
+    key:"JS", zh:"剑术", py:"Jiànshù", en:"Jianshu", group:"cq",
+    note:"Jianshu shares Changquan body, stance, and leg codes. Sword fingers (jiàn zhǐ) are essential. A long-time balance (≥2 sec) is a compulsory content requirement.",
+    scoring:"Duration ≥1 min 20 sec (seniors); ≥1 min 10 sec (juniors).",
+    cats:[
+      {name:"Hand Forms", zh:"手型 Shǒu Xíng", color:"#5d9fd4", rules:[
+        {code:"01",zh:"拳",py:"Quán",en:"Fist",err:"Face of fist uneven; thumb not pressed on second segment of middle finger",d:0.1},
+        {code:"02",zh:"掌",py:"Zhǎng",en:"Palm",err:"Four fingers not straight and held together; thumb not bent tightly",d:0.1},
+        {code:"04",zh:"剑指",py:"Jiàn Zhǐ",en:"Sword fingers",err:"Index and middle fingers not extended together; ring and little fingers not curled; thumb not pressing down",d:0.1},
+      ]},
+      {name:"Leg Techniques", zh:"腿法 Tuǐ Fǎ", color:"#5ea85e", rules: CQ_LEGS},
+      {name:"Stances", zh:"步型 Bù Xíng", color:"#c9a84c", rules: CQ_STANCES},
+      {name:"Jumping Techniques", zh:"跳跃 Tiào Yuè", color:"#e05252", rules: CQ_JUMPS},
+      {name:"Sword Techniques", zh:"器械方法 剑 Jiàn", color:"#9b7fd4", rules:[
+        {code:"60",zh:"剑的方法",py:"Jiàn de Fāngfǎ",en:"Sword technique (general)",err:"Blade angle incorrect; thrust/chop/parry arc incomplete; arm-sword coordination wrong",d:0.1},
+        ...SHARED_WEAPON_ERRORS,
+      ]},
+      {name:"Other Errors", zh:"其它错误 Qítā Cuòwù", color:"#6b7b6a", rules: SHARED_OTHER},
+      {name:"Choreography (Head Judge)", zh:"编排 Biānpái", color:"#5d9fd4", rules: CHOREO, headJudge:true},
+    ]
+  },
+  {
+    key:"DS", zh:"刀术", py:"Dāoshù", en:"Daoshu", group:"cq",
+    note:"Daoshu shares Changquan body, stance, and leg codes. Weapon codes cover the single-edged broadsword (dāo).",
+    scoring:"Duration ≥1 min 20 sec (seniors); ≥1 min 10 sec (juniors).",
+    cats:[
+      {name:"Hand Forms", zh:"手型 Shǒu Xíng", color:"#5d9fd4", rules:[
+        {code:"01",zh:"拳",py:"Quán",en:"Fist",err:"Face of fist uneven; thumb not pressed on second segment of middle finger",d:0.1},
+        {code:"02",zh:"掌",py:"Zhǎng",en:"Palm",err:"Four fingers not straight and held together; thumb not bent tightly",d:0.1},
+      ]},
+      {name:"Leg Techniques", zh:"腿法 Tuǐ Fǎ", color:"#5ea85e", rules: CQ_LEGS},
+      {name:"Stances", zh:"步型 Bù Xíng", color:"#c9a84c", rules: CQ_STANCES},
+      {name:"Jumping Techniques", zh:"跳跃 Tiào Yuè", color:"#e05252", rules: CQ_JUMPS},
+      {name:"Broadsword Techniques", zh:"器械方法 刀 Dāo", color:"#9b7fd4", rules:[
+        {code:"61",zh:"刀的方法",py:"Dāo de Fāngfǎ",en:"Broadsword technique (general)",err:"Incorrect edge used; around-the-head wrap/chop arc incomplete; chopping angle incorrect",d:0.1},
+        ...SHARED_WEAPON_ERRORS,
+      ]},
+      {name:"Other Errors", zh:"其它错误 Qítā Cuòwù", color:"#6b7b6a", rules: SHARED_OTHER},
+      {name:"Choreography (Head Judge)", zh:"编排 Biānpái", color:"#5d9fd4", rules: CHOREO, headJudge:true},
+    ]
+  },
+  {
+    key:"QS", zh:"枪术", py:"Qiāngshù", en:"Qiangshu", group:"cq",
+    note:"Qiangshu shares Changquan body, stance, and leg codes. Spear coiling and thrusting techniques have specific positional requirements for the spear tip.",
+    scoring:"Duration ≥1 min 20 sec (seniors); ≥1 min 10 sec (juniors).",
+    cats:[
+      {name:"Hand Forms", zh:"手型 Shǒu Xíng", color:"#5d9fd4", rules:[
+        {code:"01",zh:"拳",py:"Quán",en:"Fist",err:"Face of fist uneven; thumb not pressed correctly",d:0.1},
+        {code:"02",zh:"掌",py:"Zhǎng",en:"Palm",err:"Four fingers not straight and together; thumb not bent tightly",d:0.1},
+      ]},
+      {name:"Leg Techniques", zh:"腿法 Tuǐ Fǎ", color:"#5ea85e", rules: CQ_LEGS},
+      {name:"Stances", zh:"步型 Bù Xíng", color:"#c9a84c", rules: CQ_STANCES},
+      {name:"Jumping Techniques", zh:"跳跃 Tiào Yuè", color:"#e05252", rules: CQ_JUMPS},
+      {name:"Spear Techniques", zh:"器械方法 枪 Qiāng", color:"#9b7fd4", rules:[
+        {code:"62",zh:"枪的方法",py:"Qiāng de Fāngfǎ",en:"Spear technique (general)",err:"Grip position wrong; both hands not in correct position; coiling/circling arc incomplete; spear tip out of required range",d:0.1},
+        ...SHARED_WEAPON_ERRORS,
+      ]},
+      {name:"Other Errors", zh:"其它错误 Qítā Cuòwù", color:"#6b7b6a", rules: SHARED_OTHER},
+      {name:"Choreography (Head Judge)", zh:"编排 Biānpái", color:"#5d9fd4", rules: CHOREO, headJudge:true},
+    ]
+  },
+  {
+    key:"GS", zh:"棍术", py:"Gùnshù", en:"Gunshu", group:"cq",
+    note:"Gunshu shares all Changquan technique and other-error codes. Additional cudgel-specific codes (64, 65) apply. Sourced directly from the 2025 IWUF Coaches Training Course document.",
+    scoring:"Duration ≥1 min 20 sec (seniors); ≥1 min 10 sec (juniors).",
+    cats:[
+      {name:"Hand Forms", zh:"手型 Shǒu Xíng", color:"#5d9fd4", rules:[
+        {code:"01",zh:"拳",py:"Quán",en:"Fist",err:"Face of fist uneven; thumb not pressed on second segment of middle finger",d:0.1},
+        {code:"02",zh:"掌",py:"Zhǎng",en:"Palm",err:"Four fingers not straight and held together; thumb not bent tightly",d:0.1},
+      ]},
+      {name:"Leg Techniques", zh:"腿法 Tuǐ Fǎ", color:"#5ea85e", rules: CQ_LEGS},
+      {name:"Stances", zh:"步型 Bù Xíng", color:"#c9a84c", rules: CQ_STANCES},
+      {name:"Jumping Techniques", zh:"跳跃 Tiào Yuè", color:"#e05252", rules: CQ_JUMPS},
+      {name:"Cudgel Techniques", zh:"器械方法 棍 Gùn", color:"#9b7fd4", rules:[
+        {code:"64",zh:"平抡棍",py:"Píng Lūn Gùn",en:"Horizontal cudgel windmill (one hand)",err:"No obvious horizontal circle formed by the cudgel",d:0.1},
+        {code:"65",zh:"立舞花棍/双手提撩花棍",py:"Lì Wǔ Huā Gùn / Shuāng Shǒu Tí Liāo Huā Gùn",en:"Vertical figure-8 / uppercutting cudgel (both hands)",err:"Cudgel does not rotate in an obvious vertical plane",d:0.1},
+        ...SHARED_WEAPON_ERRORS,
+      ]},
+      {name:"Other Errors", zh:"其它错误 Qítā Cuòwù", color:"#6b7b6a", rules: SHARED_OTHER},
+      {name:"Choreography (Head Judge)", zh:"编排 Biānpái", color:"#5d9fd4", rules: CHOREO, headJudge:true},
+    ]
+  },
+
+  // ── NQ group ─────────────────────────────────────────────────────
+  {
+    key:"NQ", zh:"南拳", py:"Nánquán", en:"Nanquan", group:"nq",
+    note:"Nanquan uses its own hand form, stance, and leg codes distinct from Changquan. Southern styles emphasize powerful short-range techniques, stable low stances, and distinctive hand forms including tiger claw and crane beak.",
+    scoring:"Duration ≥1 min 20 sec (seniors); ≥1 min 10 sec (juniors).",
+    cats:[
+      {name:"Hand Forms", zh:"手型 Shǒu Xíng", color:"#e05252", rules:[
+        {code:"01",zh:"拳",py:"Quán",en:"Fist",err:"Face of fist uneven; fingers not tightly closed; thumb not correctly placed",d:0.1},
+        {code:"02",zh:"掌",py:"Zhǎng",en:"Palm",err:"Four fingers not straight and together; thumb not bent tightly in",d:0.1},
+        {code:"05",zh:"虎爪",py:"Hǔ Zhǎo",en:"Tiger claw",err:"Fingers not spread wide and curled correctly; power not focused at fingertips",d:0.1},
+        {code:"06",zh:"鹤顶手/凤眼拳",py:"Hè Dǐng Shǒu / Fèng Yǎn Quán",en:"Crane beak / phoenix-eye fist",err:"Fingers not correctly pinched into beak shape; or index knuckle not protruding for phoenix-eye",d:0.1},
+      ]},
+      {name:"Leg Techniques", zh:"腿法 Tuǐ Fǎ", color:"#5ea85e", rules:[
+        {code:"23",zh:"弹腿/蹬腿/踹腿",py:"Tàn Tuǐ / Dēng Tuǐ / Chuài Tuǐ",en:"Snap / heel push / side kick",err:"Kicking leg does not transition from bent (45°+) to completely straight",d:0.1},
+        {code:"24",zh:"正踢腿",py:"Zhèng Tī Tuǐ",en:"Front kick",err:"Knee/s bent at apex of kick; heel of supporting leg off the floor",d:0.1},
+        {code:"27",zh:"侧踹腿/钉腿",py:"Cè Chuài Tuǐ / Dīng Tuǐ",en:"Side stamp / nail kick",err:"Hip not rotated to correct plane; foot not at required height or angle",d:0.1},
+      ]},
+      {name:"Stances", zh:"步型 Bù Xíng", color:"#c9a84c", rules:[
+        {code:"50",zh:"弓步",py:"Gōng Bù",en:"Bow stance",err:"Front thigh not horizontal; rear sole off floor; rear foot not hooked inward",d:0.1},
+        {code:"52",zh:"虚步",py:"Xū Bù",en:"Empty stance",err:"Squatting thigh not parallel to ground; supporting heel raised",d:0.1},
+        {code:"53",zh:"仆步",py:"Pū Bù",en:"Crouching stance",err:"Squatting leg not fully down; extended leg not straight; sole not flat and inward",d:0.1},
+        {code:"55",zh:"蝶步",py:"Dié Bù",en:"Butterfly stance",err:"Both knees not spread outward on the ground; insteps not flat on the ground",d:0.1},
+        {code:"56",zh:"骑龙步",py:"Qí Lóng Bù",en:"Dragon riding stance",err:"Front knee not bent at 90°; rear knee not on or near the ground; alignment incorrect",d:0.1},
+        {code:"57",zh:"麒麟步",py:"Qílín Bù",en:"Unicorn stance",err:"Rear leg not crossed behind correctly; weight distribution incorrect",d:0.1},
+      ]},
+      {name:"Jumping Techniques", zh:"跳跃 Tiào Yuè", color:"#e05252", rules:[
+        {code:"30",zh:"腾空飞脚/旋风脚",py:"Téng Kōng Fēi Jiǎo / Xuàn Fēng Jiǎo",en:"Jump slap kicks (flying / tornado)",err:"Toes of slapped foot below shoulder level; slap missed and/or inaudible",d:0.1},
+        {code:"32",zh:"侧空翻",py:"Cè Kōng Fān",en:"Side aerial",err:"Leg/s bent 45°+ while in the air",d:0.1},
+        {code:"33",zh:"旋子",py:"Xuànzi",en:"Butterfly kick",err:"Leg/s obviously bent 45°+ while in the air",d:0.1},
+        {code:"34",zh:"腾空蹬腿",py:"Téng Kōng Dēng Tuǐ",en:"Jumping heel push kick",err:"Kick leg not extended from bent position; leg below horizontal",d:0.1},
+      ]},
+      {name:"Other Errors", zh:"其它错误 Qítā Cuòwù", color:"#6b7b6a", rules: SHARED_OTHER},
+      {name:"Choreography (Head Judge)", zh:"编排 Biānpái", color:"#5d9fd4", rules: CHOREO, headJudge:true},
+    ]
+  },
+  {
+    key:"ND", zh:"南刀", py:"Nán Dāo", en:"Nandao", group:"nq",
+    note:"Nandao shares Nanquan body and stance codes. Weapon codes cover the southern single-edged broadsword. Dragon riding stance (骑龙步) is a compulsory stance.",
+    scoring:"Duration ≥1 min 20 sec (seniors); ≥1 min 10 sec (juniors).",
+    cats:[
+      {name:"Hand Forms", zh:"手型 Shǒu Xíng", color:"#e05252", rules:[
+        {code:"01",zh:"拳",py:"Quán",en:"Fist",err:"Face of fist uneven; fingers not tightly closed",d:0.1},
+        {code:"02",zh:"掌",py:"Zhǎng",en:"Palm",err:"Fingers not straight and together; thumb not bent tightly",d:0.1},
+        {code:"05",zh:"虎爪",py:"Hǔ Zhǎo",en:"Tiger claw",err:"Fingers not correctly spread and curled; power not at fingertips",d:0.1},
+      ]},
+      {name:"Stances", zh:"步型 Bù Xíng", color:"#c9a84c", rules:[
+        {code:"50",zh:"弓步",py:"Gōng Bù",en:"Bow stance",err:"Front thigh not horizontal; rear sole off floor; rear foot not hooked",d:0.1},
+        {code:"52",zh:"虚步",py:"Xū Bù",en:"Empty stance",err:"Squatting thigh not horizontal; supporting heel raised",d:0.1},
+        {code:"53",zh:"仆步",py:"Pū Bù",en:"Crouching stance",err:"Squatting leg not down; extended leg not straight; sole not flat",d:0.1},
+        {code:"56",zh:"骑龙步",py:"Qí Lóng Bù",en:"Dragon riding stance",err:"Front knee not at 90°; rear knee not near ground; alignment incorrect",d:0.1},
+      ]},
+      {name:"Jumping Techniques", zh:"跳跃 Tiào Yuè", color:"#e05252", rules:[
+        {code:"30",zh:"腾空飞脚/旋风脚",py:"Téng Kōng Fēi Jiǎo / Xuàn Fēng Jiǎo",en:"Jump slap kicks",err:"Toes below shoulder; slap missed/inaudible",d:0.1},
+        {code:"33",zh:"旋子",py:"Xuànzi",en:"Butterfly kick",err:"Leg/s bent 45°+ in the air",d:0.1},
+      ]},
+      {name:"Southern Broadsword", zh:"器械方法 南刀 Nán Dāo", color:"#9b7fd4", rules:[
+        {code:"63",zh:"南刀方法",py:"Nán Dāo Fāngfǎ",en:"Nandao technique (general)",err:"Incorrect edge; around-the-head technique not forming full plane; slice/block/intercept arc incomplete",d:0.1},
+        ...SHARED_WEAPON_ERRORS,
+      ]},
+      {name:"Other Errors", zh:"其它错误 Qítā Cuòwù", color:"#6b7b6a", rules: SHARED_OTHER},
+      {name:"Choreography (Head Judge)", zh:"编排 Biānpái", color:"#5d9fd4", rules: CHOREO, headJudge:true},
+    ]
+  },
+  {
+    key:"NG", zh:"南棍", py:"Nán Gùn", en:"Nangun", group:"nq",
+    note:"Nangun shares Nanquan body and stance codes. Staff tip must not fall below head level during certain techniques. Dragon riding stance (骑龙步) is required.",
+    scoring:"Duration ≥1 min 20 sec (seniors); ≥1 min 10 sec (juniors).",
+    cats:[
+      {name:"Hand Forms", zh:"手型 Shǒu Xíng", color:"#e05252", rules:[
+        {code:"01",zh:"拳",py:"Quán",en:"Fist",err:"Face of fist uneven; fingers not tightly closed",d:0.1},
+        {code:"02",zh:"掌",py:"Zhǎng",en:"Palm",err:"Fingers not straight and together; thumb not bent tightly",d:0.1},
+      ]},
+      {name:"Stances", zh:"步型 Bù Xíng", color:"#c9a84c", rules:[
+        {code:"50",zh:"弓步",py:"Gōng Bù",en:"Bow stance",err:"Front thigh not horizontal; rear sole off floor; rear foot not hooked",d:0.1},
+        {code:"52",zh:"虚步",py:"Xū Bù",en:"Empty stance",err:"Squatting thigh not horizontal; supporting heel raised",d:0.1},
+        {code:"53",zh:"仆步",py:"Pū Bù",en:"Crouching stance",err:"Squatting leg not down; extended leg not straight",d:0.1},
+        {code:"56",zh:"骑龙步",py:"Qí Lóng Bù",en:"Dragon riding stance",err:"Front knee not at 90°; rear knee not near ground",d:0.1},
+      ]},
+      {name:"Jumping Techniques", zh:"跳跃 Tiào Yuè", color:"#e05252", rules:[
+        {code:"30",zh:"腾空飞脚/旋风脚",py:"Téng Kōng Fēi Jiǎo / Xuàn Fēng Jiǎo",en:"Jump slap kicks",err:"Toes below shoulder; slap missed/inaudible",d:0.1},
+        {code:"33",zh:"旋子",py:"Xuànzi",en:"Butterfly kick",err:"Leg/s bent 45°+ in the air",d:0.1},
+      ]},
+      {name:"Southern Staff", zh:"器械方法 南棍 Nán Gùn", color:"#9b7fd4", rules:[
+        {code:"66",zh:"南棍方法",py:"Nán Gùn Fāngfǎ",en:"Nangun staff technique (general)",err:"Downward strike / tilt / envelopment arc incomplete; staff tip below head level when required; grip position incorrect",d:0.1},
+        ...SHARED_WEAPON_ERRORS,
+      ]},
+      {name:"Other Errors", zh:"其它错误 Qítā Cuòwù", color:"#6b7b6a", rules: SHARED_OTHER},
+      {name:"Choreography (Head Judge)", zh:"编排 Biānpái", color:"#5d9fd4", rules: CHOREO, headJudge:true},
+    ]
+  },
+
+  // ── TJ group ─────────────────────────────────────────────────────
+  {
+    key:"TJQ", zh:"太极拳", py:"Tàijíquán", en:"Taijiquan", group:"tj",
+    note:"Taijiquan uses its own code table (Table 2-1-2 in 2024 rules). Techniques are evaluated for smoothness, continuous flow, and Taiji-specific body requirements. Balance (≥2 sec) is required.",
+    scoring:"Duration 3–4 min (optional); 5–6 min (compulsory). Music required (no lyrics).",
+    cats:[
+      {name:"Hand Forms", zh:"手型 Shǒu Xíng", color:"#5ea85e", rules:[
+        {code:"01",zh:"拳",py:"Quán",en:"Fist",err:"Face of fist uneven; fingers not tightly closed; thumb not correctly placed",d:0.1},
+        {code:"02",zh:"掌 (太极)",py:"Zhǎng",en:"Palm (Taiji)",err:"Fingers not naturally extended; wrist not gently flexed; hand not in correct Taiji cupped shape",d:0.1},
+        {code:"07",zh:"勾手 (太极)",py:"Gōu Shǒu",en:"Taiji hook hand",err:"Five fingertips not pinched together naturally; wrist not fully drooped downward",d:0.1},
+      ]},
+      {name:"Leg Techniques", zh:"腿法 Tuǐ Fǎ", color:"#5ea85e", rules:[
+        {code:"23",zh:"蹬腿/踹腿",py:"Dēng Tuǐ / Chuài Tuǐ",en:"Heel push / side kick (Taiji)",err:"Kicking leg not from bent to straight; foot not flexed for heel push or not in correct plane",d:0.1},
+        {code:"24",zh:"正踢腿 (太极)",py:"Zhèng Tī Tuǐ",en:"Front kick (Taiji)",err:"Knee bent at apex; supporting heel off floor",d:0.1},
+        {code:"28",zh:"摆腿",py:"Bǎi Tuǐ",en:"Swing kick (Taiji)",err:"Leg swing arc incomplete; leg not reaching required height with control",d:0.1},
+      ]},
+      {name:"Stances", zh:"步型 Bù Xíng", color:"#c9a84c", rules:[
+        {code:"50",zh:"弓步 (太极)",py:"Gōng Bù",en:"Bow stance (Taiji)",err:"Front knee overextends beyond toes; thigh not reaching horizontal; rear foot not at correct 45° angle",d:0.1},
+        {code:"52",zh:"虚步 (太极)",py:"Xū Bù",en:"Empty stance (Taiji)",err:"Supporting thigh not below horizontal; front foot not touching with heel or toes correctly",d:0.1},
+        {code:"53",zh:"仆步 (太极)",py:"Pū Bù",en:"Crouching stance (Taiji)",err:"Extended leg not fully straight; squatting leg not down; sole not flat on ground",d:0.1},
+        {code:"59",zh:"独立步",py:"Dú Lì Bù",en:"Single-leg standing (Taiji)",err:"Supporting leg not straight; raised thigh not above horizontal; foot not naturally drooped",d:0.1},
+      ]},
+      {name:"Body Methods", zh:"身法 Shēn Fǎ", color:"#4cb8a4", rules:[
+        {code:"40",zh:"腰部 (太极)",py:"Yāo Bù",en:"Waist / trunk rotation (Taiji)",err:"Waist not leading the movement; shoulder and hip not coordinating; body not upright and centered",d:0.1},
+        {code:"41",zh:"沉肩坠肘",py:"Chén Jiān Zhuì Zhǒu",en:"Sink shoulders / drop elbows",err:"Shoulder/s raised or tensed; elbow/s raised away from body when required to drop",d:0.1},
+      ]},
+      {name:"Other Errors", zh:"其它错误 Qítā Cuòwù", color:"#6b7b6a", rules: SHARED_OTHER},
+      {name:"Choreography (Head Judge)", zh:"编排 Biānpái", color:"#5d9fd4", rules: CHOREO, headJudge:true},
+    ]
+  },
+  {
+    key:"TJJ", zh:"太极剑", py:"Tàijí Jiàn", en:"Taijijian", group:"tj",
+    note:"Taijijian shares Taijiquan body and stance codes. Sword fingers (剑指) are essential. Sword techniques are evaluated for coordination with Taijiquan body principles.",
+    scoring:"Duration 3–4 min. Music required (no lyrics).",
+    cats:[
+      {name:"Hand Forms", zh:"手型 Shǒu Xíng", color:"#5ea85e", rules:[
+        {code:"01",zh:"拳",py:"Quán",en:"Fist",err:"Face of fist uneven; fingers not tightly closed",d:0.1},
+        {code:"02",zh:"掌 (太极)",py:"Zhǎng",en:"Palm (Taiji)",err:"Fingers not naturally extended; hand not in correct Taiji shape",d:0.1},
+        {code:"04",zh:"剑指",py:"Jiàn Zhǐ",en:"Sword fingers",err:"Index and middle fingers not extended together tightly; ring and little fingers not curled; thumb not pressing down",d:0.1},
+      ]},
+      {name:"Stances", zh:"步型 Bù Xíng", color:"#c9a84c", rules:[
+        {code:"50",zh:"弓步 (太极)",py:"Gōng Bù",en:"Bow stance (Taiji)",err:"Front knee over toes; thigh not horizontal; rear foot angle incorrect",d:0.1},
+        {code:"52",zh:"虚步 (太极)",py:"Xū Bù",en:"Empty stance (Taiji)",err:"Supporting thigh not low enough; front foot not touching correctly",d:0.1},
+        {code:"59",zh:"独立步",py:"Dú Lì Bù",en:"Single-leg standing (Taiji)",err:"Supporting leg not straight; raised thigh below horizontal; foot not drooped",d:0.1},
+      ]},
+      {name:"Body Methods", zh:"身法 Shēn Fǎ", color:"#4cb8a4", rules:[
+        {code:"40",zh:"腰部 (太极)",py:"Yāo Bù",en:"Waist / trunk rotation (Taiji)",err:"Waist not leading; shoulder and hip not coordinating; body not centered",d:0.1},
+        {code:"41",zh:"沉肩坠肘",py:"Chén Jiān Zhuì Zhǒu",en:"Sink shoulders / drop elbows",err:"Shoulder/s raised or tensed; elbow/s raised when should be dropped",d:0.1},
+      ]},
+      {name:"Taiji Sword Techniques", zh:"器械方法 太极剑 Tàijí Jiàn", color:"#9b7fd4", rules:[
+        {code:"60",zh:"剑的方法 (太极)",py:"Jiàn de Fāngfǎ",en:"Taijijian sword technique",err:"Blade angle incorrect; thrust/chop/parry arc incomplete; sword not coordinating with body in Taiji manner",d:0.1},
+        ...SHARED_WEAPON_ERRORS,
+      ]},
+      {name:"Other Errors", zh:"其它错误 Qítā Cuòwù", color:"#6b7b6a", rules: SHARED_OTHER},
+      {name:"Choreography (Head Judge)", zh:"编排 Biānpái", color:"#5d9fd4", rules: CHOREO, headJudge:true},
+    ]
+  },
+  {
+    key:"TJS", zh:"太极扇", py:"Tàijí Shàn", en:"Taijishan", group:"tj",
+    note:"Taijishan (Taiji fan) was added in the 2019 additional rules and confirmed in 2024. It shares Taijiquan body and stance codes. Fan opening and closing techniques have strict requirements. Music is required.",
+    scoring:"Duration 3–4 min. Music required — no lyrics. Fan curved edge (dàgǔ) must not exceed 1.5 cm above fan head.",
+    cats:[
+      {name:"Hand Forms", zh:"手型 Shǒu Xíng", color:"#5ea85e", rules:[
+        {code:"01",zh:"拳",py:"Quán",en:"Fist",err:"Face of fist uneven; fingers not tightly closed",d:0.1},
+        {code:"02",zh:"掌 (太极)",py:"Zhǎng",en:"Palm (Taiji)",err:"Fingers not naturally extended; hand not in correct Taiji shape",d:0.1},
+      ]},
+      {name:"Stances", zh:"步型 Bù Xíng", color:"#c9a84c", rules:[
+        {code:"50",zh:"弓步 (太极)",py:"Gōng Bù",en:"Bow stance (Taiji)",err:"Front knee over toes; thigh not horizontal; rear foot angle incorrect",d:0.1},
+        {code:"52",zh:"虚步 (太极)",py:"Xū Bù",en:"Empty stance (Taiji)",err:"Supporting thigh not low enough; front foot not touching correctly",d:0.1},
+        {code:"53",zh:"仆步 (太极)",py:"Pū Bù",en:"Crouching stance (Taiji)",err:"Extended leg not straight; squatting leg not down",d:0.1},
+        {code:"59",zh:"独立步",py:"Dú Lì Bù",en:"Single-leg standing (Taiji)",err:"Supporting leg not straight; raised thigh below horizontal",d:0.1},
+      ]},
+      {name:"Body Methods", zh:"身法 Shēn Fǎ", color:"#4cb8a4", rules:[
+        {code:"40",zh:"腰部 (太极)",py:"Yāo Bù",en:"Waist / trunk rotation (Taiji)",err:"Waist not leading; body not upright and centered",d:0.1},
+        {code:"41",zh:"沉肩坠肘",py:"Chén Jiān Zhuì Zhǒu",en:"Sink shoulders / drop elbows",err:"Shoulders raised; elbows not dropped when required",d:0.1},
+      ]},
+      {name:"Fan Techniques", zh:"器械方法 扇 Shàn", color:"#9b7fd4", rules:[
+        {code:"67",zh:"扇的方法",py:"Shàn de Fāngfǎ",en:"Fan technique (general)",err:"Fan not fully opened or closed when required; fan face angle incorrect; curved edge exceeds 1.5 cm above fan head; opening/closing action incomplete",d:0.1},
+        ...SHARED_WEAPON_ERRORS,
+      ]},
+      {name:"Other Errors", zh:"其它错误 Qítā Cuòwù", color:"#6b7b6a", rules: SHARED_OTHER},
+      {name:"Choreography (Head Judge)", zh:"编排 Biānpái", color:"#5d9fd4", rules: CHOREO, headJudge:true},
+    ]
+  },
+];
+
+// ═══════════════════════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════════════════════
+let currentEventKey = "CQ";
+let searchQuery = "";
+let filterValue = "";
+const calcCounts = {};
+let calcItems = [];
+
+// ═══════════════════════════════════════════════════════════════════════
+// SIDEBAR
+// ═══════════════════════════════════════════════════════════════════════
+function buildSidebar() {
+  const aside = document.getElementById("sidebar");
+  const groups = [
+    { label:"Changquan Group", key:"cq", events: EVENTS.filter(e=>e.group==="cq") },
+    { label:"Nanquan Group",   key:"nq", events: EVENTS.filter(e=>e.group==="nq") },
+    { label:"Taijiquan Group", key:"tj", events: EVENTS.filter(e=>e.group==="tj") },
+  ];
+  groups.forEach(g => {
+    const sec = document.createElement("div");
+    sec.className = "sidebar-section";
+    sec.innerHTML = `<div class="sidebar-label">${g.label}</div>`;
+    g.events.forEach(ev => {
+      const btn = document.createElement("button");
+      btn.className = "event-btn" + (ev.key === currentEventKey ? " active" : "");
+      btn.dataset.key = ev.key;
+      btn.innerHTML = `
+        <span class="ev-code ev-${g.key}">${ev.key}</span>
+        <span class="ev-name">${ev.en}</span>
+        <span class="ev-zh">${ev.zh}</span>`;
+      btn.onclick = () => selectEvent(ev.key);
+      sec.appendChild(btn);
+    });
+    aside.appendChild(sec);
+  });
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// EVENT SELECTION
+// ═══════════════════════════════════════════════════════════════════════
+function selectEvent(key) {
+  currentEventKey = key;
+  searchQuery = "";
+  filterValue = "";
+  document.getElementById("searchInput").value = "";
+  document.querySelectorAll(".filter-pill").forEach(p => p.classList.toggle("active", p.dataset.filter === ""));
+  document.querySelectorAll(".event-btn").forEach(b => b.classList.toggle("active", b.dataset.key === key));
+  renderHero();
+  renderCodes();
+  buildCalcGrid();
+  updateTotal();
+  // switch to codes tab
+  switchMainTab("codes", document.querySelector(".main-tab"));
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// HERO
+// ═══════════════════════════════════════════════════════════════════════
+function renderHero() {
+  const ev = EVENTS.find(e => e.key === currentEventKey);
+  document.getElementById("heroName").textContent = `${ev.zh} · ${ev.en}`;
+  const codeEl = document.getElementById("heroCode");
+  codeEl.textContent = ev.key;
+  const cls = {cq:"ev-cq", nq:"ev-nq", tj:"ev-tj"}[ev.group];
+  codeEl.className = "event-hero-code " + cls;
+  document.getElementById("heroNote").textContent = ev.note;
+  document.getElementById("eventScoringNote").textContent = ev.scoring;
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// CODES PANEL
+// ═══════════════════════════════════════════════════════════════════════
+function getPillClass(d) {
+  if (d >= 0.3) return "d-major";
+  if (d >= 0.2) return "d-mod";
+  return "d-minor";
+}
+
+function formatD(d) {
+  return "−" + (d === 0.05 ? "0.05" : d.toFixed(1));
+}
+
+function renderCodes() {
+  const ev = EVENTS.find(e => e.key === currentEventKey);
+  const panel = document.getElementById("codesPanel");
+  panel.innerHTML = "";
+
+  ev.cats.forEach((cat, ci) => {
+    const block = document.createElement("div");
+    block.className = "cat-block";
+
+    // header
+    const hdr = document.createElement("div");
+    hdr.className = "cat-hdr";
+    hdr.innerHTML = `
+      <div class="cat-accent" style="background:${cat.color}"></div>
+      <span class="cat-title">${cat.name}</span>
+      <span class="cat-title-zh">${cat.zh}</span>
+      <span class="cat-count" id="catCount-${ci}">${cat.rules.length}</span>
+      <svg class="cat-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>`;
+    hdr.onclick = () => toggleCat(ci);
+    block.appendChild(hdr);
+
+    // table
+    const tbl = document.createElement("div");
+    tbl.className = "rules-table" + (ci === 0 ? " open" : "");
+    tbl.id = "catTable-" + ci;
+
+    // table header
+    tbl.innerHTML = `<div class="rt-head">
+      <div class="rt-th">Code</div>
+      <div class="rt-th">Chinese · Pinyin</div>
+      <div class="rt-th">English Name</div>
+      <div class="rt-th">Deduction Criteria</div>
+      <div class="rt-th">Deduction</div>
+    </div>`;
+
+    // rows
+    cat.rules.forEach((r, ri) => {
+      const row = document.createElement("div");
+      row.className = "rule-row";
+      row.dataset.code = r.code;
+      row.dataset.search = `${r.code} ${r.en} ${r.zh} ${r.py} ${r.err || ""}`.toLowerCase();
+      row.dataset.d = r.d;
+
+      const pillCls = cat.headJudge ? "d-choreo" : getPillClass(r.d);
+      row.innerHTML = `
+        <div class="rt-cell cell-code"><span class="code-chip">${r.code}</span></div>
+        <div class="rt-cell cell-zh">
+          <span class="zh-char">${r.zh}</span>
+          <span class="zh-py">${r.py}</span>
+        </div>
+        <div class="rt-cell cell-en">
+          <span class="en-name">${r.en}</span>
+        </div>
+        <div class="rt-cell">
+          <span class="en-err">${r.err || "—"}</span>
+        </div>
+        <div class="rt-cell cell-d">
+          <span class="d-pill ${pillCls}">${formatD(r.d)}</span>
+        </div>`;
+      tbl.appendChild(row);
+    });
+
+    // arrow state
+    if (ci === 0) hdr.querySelector(".cat-arrow").classList.add("open");
+
+    block.appendChild(tbl);
+    panel.appendChild(block);
+  });
+
+  applyFilters();
+}
+
+function toggleCat(ci) {
+  const tbl = document.getElementById("catTable-" + ci);
+  const arrow = document.querySelectorAll(".cat-hdr")[ci]?.querySelector(".cat-arrow");
+  const open = tbl.classList.toggle("open");
+  if (arrow) arrow.classList.toggle("open", open);
+}
+
+function applyFilters() {
+  const ev = EVENTS.find(e => e.key === currentEventKey);
+  let totalVisible = 0;
+  let catIdx = 0;
+
+  document.querySelectorAll(".cat-block").forEach((block, bi) => {
+    const cat = ev.cats[bi];
+    const rows = block.querySelectorAll(".rule-row");
+    let catVisible = 0;
+    rows.forEach(row => {
+      const matchSearch = !searchQuery || row.dataset.search.includes(searchQuery);
+      const matchFilter = !filterValue || Math.abs(parseFloat(row.dataset.d) - parseFloat(filterValue)) < 0.001;
+      const show = matchSearch && matchFilter;
+      row.classList.toggle("hidden", !show);
+      if (show) catVisible++;
+    });
+
+    const countEl = document.getElementById("catCount-" + bi);
+    if (countEl) countEl.textContent = catVisible;
+    block.style.display = catVisible > 0 ? "" : "none";
+
+    if ((searchQuery || filterValue) && catVisible > 0) {
+      const tbl = document.getElementById("catTable-" + bi);
+      if (tbl) { tbl.classList.add("open"); block.querySelectorAll(".cat-arrow").forEach(a => a.classList.add("open")); }
+    }
+    totalVisible += catVisible;
+  });
+
+  document.getElementById("noResults").style.display = totalVisible === 0 ? "block" : "none";
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// FILTERS & SEARCH
+// ═══════════════════════════════════════════════════════════════════════
+document.getElementById("searchInput").addEventListener("input", e => {
+  searchQuery = e.target.value.toLowerCase().trim();
+  applyFilters();
+});
+
+document.querySelectorAll(".filter-pill").forEach(pill => {
+  pill.addEventListener("click", () => {
+    document.querySelectorAll(".filter-pill").forEach(p => p.classList.remove("active"));
+    pill.classList.add("active");
+    filterValue = pill.dataset.filter;
+    applyFilters();
+  });
+});
+
+// ═══════════════════════════════════════════════════════════════════════
+// TABS
+// ═══════════════════════════════════════════════════════════════════════
+function switchMainTab(tab, btn) {
+  document.querySelectorAll(".main-tab").forEach(t => t.classList.remove("active"));
+  document.querySelectorAll(".main-tab").forEach(t => { if(t.textContent.toLowerCase().includes(tab.slice(0,4))) t.classList.add("active"); });
+  // panels
+  document.getElementById("codesPanel").style.display = tab === "codes" ? "" : "none";
+  document.getElementById("noResults").style.display = tab === "codes" ? (document.getElementById("noResults").dataset.visible === "true" ? "block" : "none") : "none";
+  document.getElementById("calcPanel").classList.toggle("active", tab === "calc");
+  document.getElementById("scoringPanel").classList.toggle("active", tab === "scoring");
+  // legend
+  document.querySelector(".legend").style.display = tab === "codes" ? "" : "none";
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// CALCULATOR
+// ═══════════════════════════════════════════════════════════════════════
+function buildCalcGrid() {
+  const ev = EVENTS.find(e => e.key === currentEventKey);
+  calcItems = [];
+  ev.cats.forEach(cat => cat.rules.forEach(r => {
+    const key = r.code + "_" + r.en.slice(0,20);
+    calcItems.push({ key, code: r.code, label: r.en, zh: r.zh, d: r.d });
+    if (!calcCounts[key]) calcCounts[key] = 0;
+  }));
+  // dedupe by code+label
+  const seen = new Set();
+  calcItems = calcItems.filter(i => { const k = i.key; if(seen.has(k)) return false; seen.add(k); return true; });
+
+  const grid = document.getElementById("calcGrid");
+  grid.innerHTML = "";
+  calcItems.forEach((item, i) => {
+    const card = document.createElement("div");
+    card.className = "calc-card";
+    card.innerHTML = `
+      <div class="calc-info">
+        <span class="calc-code">${item.code}</span>
+        <span class="calc-label">${item.label}</span>
+        <div style="font-size:11px;color:var(--text3);margin-top:2px;font-style:italic">${item.zh}</div>
+      </div>
+      <div class="calc-ctrl">
+        <button class="calc-btn" onclick="adj('${item.key}',-1)">−</button>
+        <span class="calc-n" id="cn-${item.key}">${calcCounts[item.key] || 0}</span>
+        <button class="calc-btn" onclick="adj('${item.key}',1)">+</button>
+      </div>`;
+    grid.appendChild(card);
+  });
+}
+
+function adj(key, delta) {
+  calcCounts[key] = Math.max(0, (calcCounts[key] || 0) + delta);
+  const el = document.getElementById("cn-" + key);
+  if (el) el.textContent = calcCounts[key];
+  updateTotal();
+}
+
+function updateTotal() {
+  let total = 0;
+  calcItems.forEach(item => total += (calcCounts[item.key] || 0) * item.d);
+  const score = Math.max(0, 5 - total);
+  document.getElementById("totalDeduct").textContent = "−" + total.toFixed(2);
+  const scoreEl = document.getElementById("finalScore");
+  scoreEl.textContent = score.toFixed(2);
+  scoreEl.className = "calc-score " + (score >= 4.5 ? "cs-good" : score >= 3.5 ? "cs-ok" : "cs-bad");
+}
+
+function resetCalc() {
+  calcItems.forEach(item => { calcCounts[item.key] = 0; const el = document.getElementById("cn-" + item.key); if(el) el.textContent = 0; });
+  updateTotal();
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════════════════════
+buildSidebar();
+renderHero();
+renderCodes();
+buildCalcGrid();
+updateTotal();
+
+// default: hide calc and scoring panels
+document.getElementById("calcPanel").classList.remove("active");
+document.getElementById("scoringPanel").classList.remove("active");
+</script>
+</body>
+</html>
